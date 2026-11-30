@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Smart Job Portal interactive demonstration by Krithiga B.">
+
+    <meta name="theme-color" content="#080d1c">
+
+    <title>Smart Job Portal Demo | Krithiga B</title>
+
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        /* ================= DEMO DASHBOARD ================= */
+
+        .demo-page {
+            min-height: 100vh;
+            background: var(--bg, #080d1c);
+            color: var(--text, #f2f4ff);
+        }
+
+        .demo-container {
+            width: min(1180px, 92%);
+            margin: auto;
+            padding: 48px 0 80px;
+        }
+
+        .demo-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .demo-heading h1 {
+            font-size: clamp(2rem, 5vw, 3.3rem);
+            margin: 12px 0;
+            line-height: 1.15;
+        }
+
+        .demo-heading h1 span {
+            color: var(--accent, #7185ff);
+        }
+
+        .demo-heading p {
+            color: var(--muted, #aab4d1);
+            line-height: 1.7;
+        }
+
+        .demo-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .demo-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 19px;
+            border: 1px solid rgba(130, 150, 255, .25);
+            border-radius: 10px;
+            background: #5369dc;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            background: #667bed;
+        }
+
+        .demo-btn.secondary {
+            background: transparent;
+            color: var(--text, white);
+        }
+
+        .demo-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px 18px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(113, 133, 255, .25);
+            border-radius: 12px;
+            background: rgba(83, 105, 220, .09);
+            color: var(--muted, #c0c9e6);
+            line-height: 1.6;
+        }
+
+        .demo-notice strong {
+            color: var(--text, white);
+        }
+
+        .demo-section {
+            margin-top: 38px;
+        }
+
+        .demo-section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .demo-section-title h2 {
+            font-size: 1.45rem;
+            margin: 0;
+        }
+
+        .demo-section-title p {
+            color: var(--muted, #aab4d1);
+            margin: 7px 0 0;
+        }
+
+        /* STATISTICS */
+
+        .demo-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .demo-card {
+            padding: 23px;
+            border: 1px solid var(--border-color, rgba(140, 155, 210, .16));
+            border-radius: 15px;
+            background: var(--card-bg, #111a30);
+        }
+
+        .stat-label {
+            color: var(--muted, #aab4d1);
+            font-size: .9rem;
+        }
+
+        .stat-value {
+            display: block;
+            margin: 13px 0 7px;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .stat-description {
+            color: var(--muted, #aab4d1);
+            font-size: .82rem;
+        }
+
+        .stat-icon {
+            font-size: 1.5rem;
+        }
+
+        /* MAIN GRID */
+
+        .demo-main-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 20px;
+        }
+
+        .demo-panel {
+            padding: 25px;
+            border: 1px solid var(--border-color, rgba(140, 155, 210, .16));
+            border-radius: 16px;
+            background: var(--card-bg, #111a30);
+        }
+
+        .demo-panel h3 {
+            margin: 0 0 8px;
+            font-size: 1.15rem;
+        }
+
+        .demo-muted {
+            color: var(--muted, #aab4d1);
+            line-height: 1.6;
+            font-size: .9rem;
+        }
+
+        /* MATCH SCORE */
+
+        .match-score {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-top: 22px;
+        }
+
+        .score-circle {
+            width: 112px;
+            height: 112px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, #111a30 58%, transparent 60%),
+                conic-gradient(#7185ff 78%, #273251 0);
+        }
+
+        .score-circle strong {
+            font-size: 1.65rem;
+        }
+
+        .score-details strong {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 1.05rem;
+        }
+
+        /* SKILLS */
+
+        .skill-group {
+            margin-top: 23px;
+        }
+
+        .skill-group-title {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 30px;
+            background: rgba(83, 105, 220, .15);
+            color: #9aabff;
+            font-size: .82rem;
+            font-weight: 700;
+        }
+
+        .skill-tag.missing {
+            background: rgba(225, 160, 70, .12);
+            color: #efbd72;
+        }
+
+        /* PROFILE */
+
+        .profile-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .profile-avatar {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #5369dc;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .profile-row h3 {
+            margin: 0 0 5px;
+        }
+
+        .profile-row p {
+            margin: 0;
+            color: var(--muted, #aab4d1);
+            font-size: .87rem;
+        }
+
+        .profile-info {
+            display: grid;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .profile-info div {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color, rgba(140, 155, 210, .16));
+            font-size: .9rem;
+        }
+
+        .profile-info span:first-child {
+            color: var(--muted, #aab4d1);
+        }
+
+        /* JOB CARDS */
+
+        .job-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .job-card {
+            padding: 22px;
+            border: 1px solid var(--border-color, rgba(140, 155, 210, .16));
+            border-radius: 15px;
+            background: var(--card-bg, #111a30);
+            transition: .25s ease;
+        }
+
+        .job-card:hover {
+            transform: translateY(-4px);
+            border-color: #7185ff;
+        }
+
+        .job-card h3 {
+            margin: 12px 0 7px;
+            font-size: 1.08rem;
+        }
+
+        .job-company {
+            color: var(--muted, #aab4d1);
+            font-size: .87rem;
+        }
+
+        .job-match {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 7px 11px;
+            border-radius: 8px;
+            background: rgba(83, 105, 220, .16);
+            color: #9aabff;
+            font-size: .85rem;
+            font-weight: 800;
+        }
+
+        .job-card p {
+            color: var(--muted, #aab4d1);
+            font-size: .88rem;
+            line-height: 1.6;
+        }
+
+        /* LEARNING */
+
+        .learning-box {
+            padding: 23px;
+            border: 1px solid rgba(113, 133, 255, .2);
+            border-radius: 15px;
+            background: rgba(83, 105, 220, .08);
+        }
+
+        .learning-box h3 {
+            margin-top: 0;
+        }
+
+        .learning-box p {
+            color: var(--muted, #aab4d1);
+            line-height: 1.7;
+        }
+
+        .learning-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 17px;
+        }
+
+        /* FOOTER */
+
+        .demo-footer {
+            padding: 24px 4%;
+            border-top: 1px solid var(--border-color, rgba(140, 155, 210, .16));
+            text-align: center;
+            color: var(--muted, #aab4d1);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .demo-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .demo-main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .job-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 580px) {
+            .demo-container {
+                padding-top: 32px;
+            }
+
+            .demo-stats,
+            .job-list {
+                grid-template-columns: 1fr;
+            }
+
+            .match-score {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .demo-panel {
+                padding: 19px;
+            }
+
+            .demo-actions {
+                width: 100%;
+            }
+
+            .demo-actions a,
+            .demo-actions button {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="demo">
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a class="logo" href="home.html">KRITHIGA B</a>
+
+        <button class="mobile-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                type="button">
+            ☰
+        </button>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skill.html">Skill</a>
+            <a href="services.html">Services</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="menu-container">
+            <button class="menu-btn"
+                    aria-label="Open settings"
+                    aria-expanded="false"
+                    type="button">⋮</button>
+
+            <div class="menu-dropdown">
+                <button class="theme-btn" type="button">
+                    ☀ / ☾ &nbsp; Toggle theme
+                </button>
+            </div>
+        </div>
+
+    </header>
+
+
+    <main class="demo-page">
+
+        <div class="demo-container">
+
+            <!-- DASHBOARD HEADING -->
+
+            <section class="demo-heading">
+
+                <div>
+                    <span class="section-kicker">
+                        SMART JOB PORTAL / CANDIDATE DASHBOARD
+                    </span>
+
+                    <h1>
+                        Welcome, <span>Demo Candidate.</span>
+                    </h1>
+
+                    <p>
+                        Explore your sample skill analysis and
+                        recommended career opportunities.
+                    </p>
+                </div>
+
+                <div class="demo-actions">
+
+                    <button class="demo-btn" id="refreshBtn" type="button">
+                        ↻ Refresh Suggestions
+                    </button>
+
+                    <a class="demo-btn secondary" href="portfolio.html">
+                        ← Back to Projects
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- SAMPLE NOTICE -->
+
+            <div class="demo-notice">
+                <span>ⓘ</span>
+                <div>
+                    <strong>Interactive Demonstration Mode</strong><br>
+                    This dashboard displays illustrative sample data.
+                    No real resume is uploaded, no live job database
+                    is connected, and no actual candidate matching
+                    is performed.
+                </div>
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <section class="demo-stats">
+
+                <article class="demo-card">
+                    <span class="stat-icon">🎯</span>
+                    <span class="stat-label">Profile Match</span>
+                    <strong class="stat-value" id="matchValue">78%</strong>
+                    <span class="stat-description">Illustrative score</span>
+                </article>
+
+                <article class="demo-card">
+                    <span class="stat-icon">🧠</span>
+                    <span class="stat-label">Matched Skills</span>
+                    <strong class="stat-value">7 / 9</strong>
+                    <span class="stat-description">Sample skill comparison</span>
+                </article>
+
+                <article class="demo-card">
+                    <span class="stat-icon">💼</span>
+                    <span class="stat-label">Suggested Roles</span>
+                    <strong class="stat-value">03</strong>
+                    <span class="stat-description">Example job recommendations</span>
+                </article>
+
+                <article class="demo-card">
+                    <span class="stat-icon">📚</span>
+                    <span class="stat-label">Skills to Develop</span>
+                    <strong class="stat-value">02</strong>
+                    <span class="stat-description">Sample learning priorities</span>
+                </article>
+
+            </section>
+
+
+            <!-- SKILL ANALYSIS AND PROFILE -->
+
+            <section class="demo-section">
+
+                <div class="demo-section-title">
+                    <div>
+                        <h2>Candidate Analysis</h2>
+                        <p>Sample profile and skill comparison</p>
+                    </div>
+                </div>
+
+                <div class="demo-main-grid">
+
+                    <!-- SKILL ANALYSIS -->
+
+                    <article class="demo-panel">
+
+                        <h3>Resume Skill Overview</h3>
+
+                        <p class="demo-muted">
+                            Example comparison of candidate skills
+                            against a sample job requirement.
+                        </p>
+
+                        <div class="match-score">
+
+                            <div class="score-circle">
+                                <strong>78%</strong>
+                            </div>
+
+                            <div class="score-details">
+                                <strong>Good Skill Alignment</strong>
+                                <p class="demo-muted">
+                                    7 out of 9 example skills match
+                                    the selected job requirement.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="skill-group">
+
+                            <div class="skill-group-title">
+                                <span>✓ Matched Skills</span>
+                                <span>07</span>
+                            </div>
+
+                            <div class="skill-tags">
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">HTML</span>
+                                <span class="skill-tag">CSS</span>
+                                <span class="skill-tag">SQL</span>
+                                <span class="skill-tag">Flask</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">MySQL</span>
+                            </div>
+
+                        </div>
+
+                        <div class="skill-group">
+
+                            <div class="skill-group-title">
+                                <span>＋ Skills to Develop</span>
+                                <span>02</span>
+                            </div>
+
+                            <div class="skill-tags">
+                                <span class="skill-tag missing">REST APIs</span>
+                                <span class="skill-tag missing">Testing</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROFILE SUMMARY -->
+
+                    <article class="demo-panel">
+
+                        <h3>Candidate Profile</h3>
+
+                        <p class="demo-muted">
+                            Example candidate information
+                        </p>
+
+                        <div class="profile-row">
+
+                            <div class="profile-avatar">DC</div>
+
+                            <div>
+                                <h3>Demo Candidate</h3>
+                                <p>Entry-Level Software Developer</p>
+                            </div>
+
+                        </div>
+
+                        <div class="profile-info">
+
+                            <div>
+                                <span>Experience</span>
+                                <strong>Fresher</strong>
+                            </div>
+
+                            <div>
+                                <span>Primary Skill</span>
+                                <strong>Python</strong>
+                            </div>
+
+                            <div>
+                                <span>Web Framework</span>
+                                <strong>Flask</strong>
+                            </div>
+
+                            <div>
+                                <span>Database</span>
+                                <strong>MySQL</strong>
+                            </div>
+
+                            <div>
+                                <span>Profile Status</span>
+                                <strong>Sample</strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- JOB RECOMMENDATIONS -->
+
+            <section class="demo-section">
+
+                <div class="demo-section-title">
+
+                    <div>
+                        <h2>Recommended Opportunities</h2>
+                        <p>Example roles based on the sample skill profile</p>
+                    </div>
+
+                    <span class="skill-tag">03 Recommendations</span>
+
+                </div>
+
+
+                <div class="job-list" id="jobList">
+
+                    <article class="job-card">
+
+                        <span class="section-kicker">01 / PYTHON</span>
+
+                        <h3>Junior Python Developer</h3>
+
+                        <span class="job-company">
+                            Example Entry-Level Role
+                        </span>
+
+                        <p>
+                            Python programming, application development
+                            and basic database knowledge.
+                        </p>
+
+                        <span class="job-match">78% Sample Match</span>
+
+                    </article>
+
+
+                    <article class="job-card">
+
+                        <span class="section-kicker">02 / WEB</span>
+
+                        <h3>Web Development Intern</h3>
+
+                        <span class="job-company">
+                            Example Internship Role
+                        </span>
+
+                        <p>
+                            HTML, CSS, JavaScript and responsive
+                            website development.
+                        </p>
+
+                        <span class="job-match">72% Sample Match</span>
+
+                    </article>
+
+
+                    <article class="job-card">
+
+                        <span class="section-kicker">03 / SOFTWARE</span>
+
+                        <h3>Software Engineering Trainee</h3>
+
+                        <span class="job-company">
+                            Example Training Role
+                        </span>
+
+                        <p>
+                            Programming fundamentals, logical thinking
+                            and application development.
+                        </p>
+
+                        <span class="job-match">68% Sample Match</span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- LEARNING RECOMMENDATIONS -->
+
+            <section class="demo-section">
+
+                <div class="learning-box">
+
+                    <span class="section-kicker">
+                        PERSONALIZED LEARNING / SAMPLE
+                    </span>
+
+                    <h3>Suggested Learning Focus</h3>
+
+                    <p>
+                        Based on the illustrative skill gaps,
+                        the candidate can focus on improving
+                        the following technical areas.
+                    </p>
+
+                    <div class="learning-list">
+
+                        <span class="skill-tag missing">
+                            REST API Development
+                        </span>
+
+                        <span class="skill-tag missing">
+                            Software Testing
+                        </span>
+
+                        <span class="skill-tag">
+                            End-to-End Project Development
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="demo-footer">
+
+        <p>
+            © <span id="year"></span> KRITHIGA B |
+            Smart Job Portal Interactive Demo
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+    <script>
+        // Update footer year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // Refresh illustrative sample suggestions
+        const refreshBtn = document.getElementById("refreshBtn");
+
+        const sampleScores = [78, 74, 82, 76, 80];
+
+        let currentScore = 0;
+
+        refreshBtn.addEventListener("click", function () {
+
+            currentScore = (currentScore + 1) % sampleScores.length;
+
+            const newScore = sampleScores[currentScore];
+
+            document.getElementById("matchValue").textContent =
+                newScore + "%";
+
+            refreshBtn.textContent = "✓ Sample Refreshed";
+
+            setTimeout(function () {
+                refreshBtn.textContent = "↻ Refresh Suggestions";
+            }, 1200);
+
+        });
+    </script>
+
+</body>
+</html>
+                                                        

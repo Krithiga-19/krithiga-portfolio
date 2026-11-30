@@ -1,0 +1,235 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Contact Krithiga B, M.Tech Computer Science and Engineering student. Get in touch for internships, software development opportunities, collaborations and projects.">
+  <meta name="theme-color" content="#080d1c">
+
+  <title>Contact | Krithiga B</title>
+
+  <link rel="stylesheet" href="style1.css">
+</head>
+
+<body data-page="contact">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+
+    <a class="logo" href="home.html">KRITHIGA B</a>
+
+    <button
+      class="mobile-toggle"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="skill.html">Skill</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.html" class="active" aria-current="page">Contact</a>
+    </nav>
+
+    <!-- SETTINGS MENU -->
+    <div class="menu-container">
+
+      <button
+        class="menu-btn"
+        type="button"
+        aria-label="Open settings"
+        aria-expanded="false">
+        ⋮
+      </button>
+
+      <div class="menu-dropdown">
+        <button class="theme-btn" type="button">
+          ☀ / ☾ &nbsp; Toggle theme
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+
+      <span class="section-kicker">01 / GET IN TOUCH</span>
+
+      <h1>
+        Let's start a <span>conversation.</span>
+      </h1>
+
+      <p>
+        Have an internship opportunity, project idea, collaboration
+        or question? I'd be happy to hear from you.
+      </p>
+
+    </section>
+
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section class="section contact-layout">
+
+      <!-- CONTACT INFORMATION -->
+      <div class="contact-details">
+
+        <div class="section-heading">
+          <span class="section-kicker">CONTACT INFORMATION</span>
+          <h2>Let's connect.</h2>
+          <p class="muted">
+            Feel free to contact me for internship opportunities,
+            software development projects and professional discussions.
+          </p>
+        </div>
+
+        <a href="mailto:krithigab2004@gmail.com">
+          <small>EMAIL</small>
+          <strong>krithigab2004@gmail.com ↗</strong>
+        </a>
+
+        <a href="tel:+918608659309">
+          <small>PHONE</small>
+          <strong>+91 8608659309 ↗</strong>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/krithiga-b-20a757258"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <small>LINKEDIN</small>
+          <strong>Connect on LinkedIn ↗</strong>
+        </a>
+
+        <a
+          href="https://github.com/Krithiga-19"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <small>GITHUB</small>
+          <strong>Explore my GitHub ↗</strong>
+        </a>
+
+        <p class="muted">
+          <span aria-hidden="true">📍</span>
+          Puducherry, India
+        </p>
+
+      </div>
+
+
+      <!-- CONTACT FORM -->
+      <form
+        class="contact-form"
+        id="contact-form"
+        action="#"
+        method="post">
+
+        <span class="section-kicker">SEND A MESSAGE</span>
+
+        <h2>Get in touch</h2>
+
+        <p class="muted">
+          Fill in the details below. Your message will be sent directly
+          through the contact form.
+        </p>
+
+        <!-- NAME -->
+        <label for="name">Your Name</label>
+
+        <input
+          type="text"
+          id="name"
+          name="name"
+          autocomplete="name"
+          placeholder="Enter your full name"
+          maxlength="100"
+          required>
+
+
+        <!-- EMAIL -->
+        <label for="email">Email Address</label>
+
+        <input
+          type="email"
+          id="email"
+          name="email"
+          autocomplete="email"
+          placeholder="Enter your email address"
+          maxlength="254"
+          required>
+
+
+        <!-- MESSAGE -->
+        <label for="message">Your Message</label>
+
+        <textarea
+          id="message"
+          name="message"
+          rows="6"
+          maxlength="5000"
+          placeholder="Write your message here..."
+          required></textarea>
+
+
+        <!-- SUBMIT -->
+        <button
+          class="btn primary"
+          type="submit">
+
+          Submit Message ↗
+
+        </button>
+
+
+        <!-- FORM STATUS -->
+        <p
+          class="form-note"
+          id="form-status"
+          role="status"
+          aria-live="polite">
+
+          Your message will be sent directly to Krithiga.
+          Please wait for the confirmation before leaving this page.
+
+        </p>
+
+      </form>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+
+    <p>
+      © <span id="year"></span>
+      KRITHIGA B · Built with curiosity and code.
+    </p>
+
+    <a href="contact.html">Let's connect ↗</a>
+
+  </footer>
+
+
+  <!-- ================= EMAILJS ================= -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+  <!-- COMMON JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
