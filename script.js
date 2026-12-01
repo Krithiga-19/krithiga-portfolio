@@ -1,7 +1,8 @@
 
 /* =========================================================
    KRITHIGA B - PORTFOLIO JAVASCRIPT
-   Complete Script | 2026
+   Complete Updated Script | 2026
+   GitHub Pages Compatible
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -12,15 +13,21 @@ document.addEventListener("DOMContentLoaded", () => {
        01. THEME MANAGEMENT
     ===================================================== */
 
-    const savedTheme = localStorage.getItem("portfolio-theme");
+    const themeButtons = document.querySelectorAll(".theme-btn");
+
+    let savedTheme = null;
+
+    try {
+        savedTheme = localStorage.getItem("portfolio-theme");
+    } catch (error) {
+        console.warn("Theme preference could not be accessed.");
+    }
 
     if (savedTheme === "light") {
         body.classList.add("light");
     } else {
         body.classList.remove("light");
     }
-
-    const themeButtons = document.querySelectorAll(".theme-btn");
 
     themeButtons.forEach(button => {
 
@@ -32,7 +39,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? "light"
                 : "dark";
 
-            localStorage.setItem("portfolio-theme", currentTheme);
+            try {
+                localStorage.setItem("portfolio-theme", currentTheme);
+            } catch (error) {
+                console.warn("Theme preference could not be saved.");
+            }
 
             // Close settings dropdown after changing theme
             const menuContainer = document.querySelector(".menu-container");
@@ -55,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (menuContainer && menuButton) {
 
-        menuButton.addEventListener("click", (event) => {
+        menuButton.addEventListener("click", event => {
 
             event.stopPropagation();
 
@@ -66,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // Close when clicking outside the dropdown
-        document.addEventListener("click", (event) => {
+        document.addEventListener("click", event => {
 
             if (!menuContainer.contains(event.target)) {
 
@@ -79,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // Close using Escape key
-        document.addEventListener("keydown", (event) => {
+        document.addEventListener("keydown", event => {
 
             if (event.key === "Escape") {
 
@@ -151,13 +162,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* =====================================================
        04. ACTIVE NAVIGATION LINK
+       Supports index.html and GitHub Pages root URL
     ===================================================== */
 
-    const currentPage = location.pathname.split("/").pop() || "home.html";
+    let currentPage = location.pathname.split("/").pop();
+
+    // GitHub Pages homepage may have an empty pathname filename
+    if (!currentPage || currentPage === "") {
+        currentPage = "index.html";
+    }
+
+    // Normalize old homepage references if any remain
+    if (currentPage === "home.html") {
+        currentPage = "index.html";
+    }
 
     document.querySelectorAll(".nav-links a").forEach(link => {
 
-        const linkPage = link.getAttribute("href");
+        let linkPage = link.getAttribute("href");
+
+        if (!linkPage) return;
+
+        linkPage = linkPage.split("/").pop();
+
+        if (linkPage === "home.html") {
+            linkPage = "index.html";
+        }
 
         if (linkPage === currentPage) {
 
@@ -166,6 +196,8 @@ document.addEventListener("DOMContentLoaded", () => {
             link.setAttribute("aria-current", "page");
 
         } else {
+
+            link.classList.remove("active");
 
             link.removeAttribute("aria-current");
 
@@ -208,12 +240,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 });
 
+            } else {
+
+                console.warn("Resume PDF was not found.");
+
             }
 
         })
-        .catch(() => {
+        .catch(error => {
 
-            console.log("Resume PDF is not available.");
+            console.warn("Resume PDF is not available:", error);
 
         });
 
@@ -234,6 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
             'button[type="submit"]'
         );
 
+        // Existing EmailJS configuration preserved
         const EMAILJS_PUBLIC_KEY = "2LM6LY1lgsYfOQPcy";
 
         const EMAILJS_SERVICE_ID = "service_y85h83t";
@@ -249,6 +286,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Email service could not load. Please refresh the page.";
 
             }
+
+            console.error("EmailJS library is not loaded.");
 
         } else {
 
@@ -378,5 +417,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     }
+
+
+    /* =====================================================
+       10. CONSOLE INFORMATION
+    ===================================================== */
+
+    console.log("Krithiga B Portfolio loaded successfully.");
 
 });
